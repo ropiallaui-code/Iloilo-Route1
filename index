@@ -1,0 +1,48 @@
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class IloiloRoute {
+
+    static class Location {
+        String name;
+        double latitude;
+        double longitude;
+
+        public Location(String name, double latitude, double longitude) {
+            this.name = name;
+            this.latitude = latitude;
+            this.longitude = longitude;
+        }
+
+        @Override
+        public String toString() {
+            return name + " (Lat: " + latitude + ", Long: " + longitude + ")";
+        }
+    }
+
+    public static void main(String[] args) {
+        final String BG_LIGHT_CYAN = "\u001B[106m";
+        final String RESET = "\u001B[0m";
+
+        List<Location> iloiloRoute = new ArrayList<>();
+
+        iloiloRoute.add(new Location("Iloilo City Proper", 10.7202, 122.5621));
+        iloiloRoute.add(new Location("Jaro Cathedral", 10.7339, 122.5557));
+        iloiloRoute.add(new Location("Molo Church", 10.7211, 122.5634));
+        iloiloRoute.add(new Location("Iloilo Terminal Market", 10.7193, 122.5593));
+        iloiloRoute.add(new Location("Garin Farm", 10.8043, 122.5568));
+
+        System.out.println(BG_LIGHT_CYAN + "Route in Iloilo:" + RESET);
+        for (Location location : iloiloRoute) {
+            System.out.println(BG_LIGHT_CYAN + location + RESET);
+        }
+    }
+}
+echo "# Iloilo-Route1" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/ropiallaui-code/Iloilo-Route1.git
+git push -u origin main
